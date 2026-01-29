@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+main {
+    background-color: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    padding: 40px 30px;
+}
+
+label {
+    display: block;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.Inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#TaskInput {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#TaskInput:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#AddTaskButton {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+#AddTaskButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#AddTaskButton:active {
+    transform: translateY(0);
+}
+
+.Tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.Task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    border-left: 4px solid #667eea;
+}
+
+.Task:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.Task label {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 5px;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: normal;
+    flex: 1;
+    cursor: pointer;
+}
+
+.Task input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #667eea;
+    transition: all 0.3s ease;
+    margin: 4px;
+}
+
+.Task input[type="checkbox"]:checked + label {
+    text-decoration: line-through;
+    color: #888;
+    opacity: 0.7;
+}
+
+.Task.completed {
+    background-color: #f0f0f0;
+    border-left-color: #4CAF50;
+}
+
+.Task.completed label {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    main {
+        padding: 30px 20px;
+    }
+    
+    label {
+        font-size: 2rem;
+    }
+    
+    .Inputs {
+        flex-direction: column;
+    }
+    
+    #AddTaskButton {
+        width: 100%;
+    }
+}
+
+/* Animation for new tasks */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.Task.new-task {
+    animation: fadeIn 0.4s ease-out;
+}
